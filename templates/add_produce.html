@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Add Produce - MyGarden{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Add Produce to {{ garden.name }}</h1>
+    <form method="POST" class="form-vertical">
+        <div class="form-group">
+            <label for="name">Produce Name *</label>
+            <input type="text" id="name" name="name" required placeholder="e.g., Organic Tomatoes">
+        </div>
+        <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+                <option value="vegetable">Vegetable</option>
+                <option value="fruit">Fruit</option>
+                <option value="herb">Herb</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity Available *</label>
+            <input type="text" id="quantity" name="quantity" required placeholder="e.g., 50 kg, 100 pieces">
+        </div>
+        <div class="form-group-row">
+            <div class="form-group">
+                <label for="price">Price *</label>
+                <input type="number" id="price" name="price" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label for="price_unit">Price Unit</label>
+                <input type="text" id="price_unit" name="price_unit" value="per unit" placeholder="per kg, per piece">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="harvest_date">Estimated Harvest Date</label>
+            <input type="text" id="harvest_date" name="harvest_date" placeholder="e.g., June 2024, Late Summer">
+        </div>
+        <div class="form-group">
+            <label for="delivery_options">Delivery Options</label>
+            <select id="delivery_options" name="delivery_options">
+                <option value="both">Pickup & Delivery</option>
+                <option value="pickup">Pickup Only</option>
+                <option value="delivery">Delivery Only</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Produce</button>
+    </form>
+</div>
+{% endblock %}

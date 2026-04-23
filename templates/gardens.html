@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Gardens - MyGarden{% endblock %}
+
+{% block content %}
+<h1>Browse Gardens</h1>
+
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('gardens') }}">
+        <input type="text" name="search" placeholder="Search by garden name or location..." value="{{ search }}">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="vegetable" {% if category == 'vegetable' %}selected{% endif %}>Vegetables</option>
+            <option value="fruit" {% if category == 'fruit' %}selected{% endif %}>Fruits</option>
+            <option value="herb" {% if category == 'herb' %}selected{% endif %}>Herbs</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<div class="gardens-grid">
+    {% for garden in gardens %}
+    <div class="garden-card">
+        {% if garden.photo_url %}
+            <img src="{{ url_for('static', filename='uploads/' + garden.photo_url) }}" alt="{{ garden.name }}" class="garden-image">
+        {% else %}
+            <div class="garden-image placeholder">🌱</div>
+        {% endif %}
+        <div class="garden-info">
+            <h3>{{ garden.name }}</h3>
+            <p class="location">📍 {{ garden.location }}</p>
+            <p class="description">{{ garden.description[:100] }}{% if garden.description|length > 100 %}...{% endif %}</p>
+            <div class="garden-meta">
+                <span class="rating">⭐ {{ "%.1f"|format(garden.average_rating) }}</span>
+                <span class="produce-count"> {{ garden.produce|length }} items</span>
+            </div>
+            <a href="{{ url_for('garden_detail', garden_id=garden.id) }}" class="btn btn-small">View Garden</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="no-results">No gardens found. Try a different search.</p>
+    {% endfor %}
+</div>
+{% endblock %}

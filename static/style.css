@@ -1,0 +1,842 @@
+/* MyGarden - Fresh, Clean, Garden Theme */
+
+:root {
+    --primary: #2d6a4f;
+    --primary-light: #40916c;
+    --secondary: #d8f3dc;
+    --accent: #74c69d;
+    --text-dark: #1b4332;
+    --text-light: #2d6a4f;
+    --bg: #f8faf9;
+    --white: #ffffff;
+    --error: #e63946;
+    --success: #2d6a4f;
+    --warning: #f4a261;
+    --gray: #6c757d;
+    --border: #b7e4c7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(45, 106, 79, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Main Content */
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding: 40px 0;
+}
+
+/* Footer */
+.footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--accent);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.btn-danger {
+    background: var(--error);
+    color: var(--white);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Alerts */
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: var(--secondary);
+    color: var(--text-dark);
+    border-left: 4px solid var(--primary);
+}
+
+.alert-error {
+    background: #ffe6e6;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--bg) 100%);
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.feature {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+}
+
+.feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.feature p {
+    color: var(--gray);
+}
+
+/* Section Title */
+.section-title {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin: 40px 0 25px;
+    text-align: center;
+}
+
+/* Gardens Grid */
+.gardens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.garden-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+    transition: transform 0.3s;
+}
+
+.garden-card:hover {
+    transform: translateY(-5px);
+}
+
+.garden-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.garden-image.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.garden-info {
+    padding: 20px;
+}
+
+.garden-info h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.location {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.garden-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.rating {
+    color: #f4a261;
+}
+
+.produce-count {
+    color: var(--gray);
+}
+
+.view-all {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Search Bar */
+.search-bar {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(45, 106, 79, 0.1);
+}
+
+.search-bar form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-bar input,
+.search-bar select {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Garden Detail */
+.garden-detail {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+}
+
+.garden-header {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.garden-detail-image {
+    width: 300px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.garden-detail-image.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.garden-header-info {
+    flex: 1;
+}
+
+.garden-header-info h1 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.rating-large {
+    font-size: 1.2rem;
+    color: #f4a261;
+    margin: 10px 0;
+}
+
+.owner-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.garden-description {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+.garden-description h2 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* Produce Section */
+.produce-section {
+    margin-bottom: 30px;
+}
+
+.produce-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.produce-card {
+    background: var(--bg);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.produce-card h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.category {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.quantity {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+.price-unit {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--gray);
+}
+
+.harvest, .delivery {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.unavailable {
+    background: var(--gray);
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.add-produce-action {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Reviews */
+.reviews-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid var(--border);
+}
+
+.review-card {
+    background: var(--bg);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.reviewer {
+    font-weight: 600;
+}
+
+.review-comment {
+    color: var(--text-light);
+}
+
+.review-date {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+.add-review {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--secondary);
+    border-radius: 10px;
+}
+
+.add-review h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+/* Forms */
+.auth-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+}
+
+.auth-container h1 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.role-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.role-option input {
+    width: 20px;
+    height: 20px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--gray);
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Form Container */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+}
+
+.form-container h1 {
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.form-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group-row .form-group {
+    flex: 1;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.current-photo {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 5px;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* Produce Summary */
+.produce-summary {
+    background: var(--secondary);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.produce-summary p {
+    margin: 5px 0;
+}
+
+/* Reservations */
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reservation-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+}
+
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.reservation-header h3 {
+    color: var(--primary);
+}
+
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-confirmed {
+    background: #d4edda;
+    color: var(--text-dark);
+}
+
+.status-preparing {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-delivered {
+    background: var(--secondary);
+    color: var(--text-dark);
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.reservation-details p {
+    margin: 8px 0;
+    color: var(--text-light);
+}
+
+.delivered-confirm {
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.status-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.status-select {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+/* Profile */
+.profile-container h1 {
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.profile-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.1);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-photo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-info h2 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.profile-info p {
+    color: var(--text-light);
+    margin: 5px 0;
+}
+
+.my-gardens {
+    margin-bottom: 30px;
+}
+
+.my-gardens h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Empty States */
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+}
+
+.cta-box {
+    text-align: center;
+    padding: 40px;
+    background: var(--secondary);
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .garden-header {
+        flex-direction: column;
+    }
+
+    .garden-detail-image {
+        width: 100%;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-bar form {
+        flex-direction: column;
+    }
+
+    .form-group-row {
+        flex-direction: column;
+    }
+}

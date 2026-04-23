@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve {{ produce.name }} - MyGarden{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Reserve {{ produce.name }}</h1>
+    <div class="produce-summary">
+        <p><strong>Garden:</strong> {{ garden.name }}</p>
+        <p><strong>Price:</strong> ${{ "%.2f"|format(produce.price) }} {{ produce.price_unit }}</p>
+        <p><strong>Available:</strong> {{ produce.quantity }}</p>
+        <p><strong>Harvest:</strong> {{ produce.harvest_date }}</p>
+    </div>
+
+    <form method="POST" class="form-vertical">
+        <div class="form-group">
+            <label for="quantity">Quantity to Reserve *</label>
+            <input type="number" id="quantity" name="quantity" min="1" required value="1">
+        </div>
+        <div class="form-group">
+            <label for="delivery_option">Delivery Preference *</label>
+            <select id="delivery_option" name="delivery_option" required>
+                {% if produce.delivery_options == 'both' or produce.delivery_options == 'pickup' %}
+                <option value="pickup">Pickup</option>
+                {% endif %}
+                {% if produce.delivery_options == 'both' or produce.delivery_options == 'delivery' %}
+                <option value="delivery">Delivery</option>
+                {% endif %}
+            </select>
+        </div>
+        {% if produce.delivery_options == 'delivery' or produce.delivery_options == 'both' %}
+        <div class="form-group">
+            <label for="delivery_address">Delivery Address</label>
+            <textarea id="delivery_address" name="delivery_address" rows="2" placeholder="Enter your address for delivery"></textarea>
+        </div>
+        {% endif %}
+        <div class="form-group">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Any special requests?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - MyGarden{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Edit Profile</h1>
+    <form method="POST" enctype="multipart/form-data" class="form-vertical">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required value="{{ user.name }}">
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" value="{{ user.phone or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="role">I want to:</label>
+            <select id="role" name="role">
+                <option value="buyer" {% if user.role == 'buyer' %}selected{% endif %}>Buy produce</option>
+                <option value="gardener" {% if user.role == 'gardener' %}selected{% endif %}>Sell produce</option>
+                <option value="both" {% if user.role == 'both' %}selected{% endif %}>Buy and Sell</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="profile_photo">Profile Photo</label>
+            <input type="file" id="profile_photo" name="profile_photo" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

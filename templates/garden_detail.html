@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}{{ garden.name }} - MyGarden{% endblock %}
+
+{% block content %}
+<div class="garden-detail">
+    <div class="garden-header">
+        {% if garden.photo_url %}
+            <img src="{{ url_for('static', filename='uploads/' + garden.photo_url) }}" alt="{{ garden.name }}" class="garden-detail-image">
+        {% else %}
+            <div class="garden-detail-image placeholder">🌱</div>
+        {% endif %}
+        <div class="garden-header-info">
+            <h1>{{ garden.name }}</h1>
+            <p class="location">📍 {{ garden.location }}</p>
+            <p class="owner">By {{ garden.owner.name }}</p>
+            <div class="rating-large">⭐ {{ "%.1f"|format(garden.average_rating) }} ({{ garden.reviews|length }} reviews)</div>
+            {% if current_user.is_authenticated and current_user.id == garden.user_id %}
+                <div class="owner-actions">
+                    <a href="{{ url_for('edit_garden', garden_id=garden.id) }}" class="btn btn-small">Edit Garden</a>
+                    <form method="POST" action="{{ url_for('delete_garden', garden_id=garden.id) }}" class="inline-form">
+                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Delete this garden?')">Delete</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="garden-description">
+        <h2>About This Garden</h2>
+        <p>{{ garden.description }}</p>
+    </div>
+
+    <div class="produce-section">
+        <h2>Available Produce</h2>
+        {% if garden.produce %}
+        <div class="produce-grid">
+            {% for produce in garden.produce %}
+            <div class="produce-card">
+                <h3>{{ produce.name }}</h3>
+                <p class="category">{{ produce.category|title }}</p>
+                <p class="quantity">{{ produce.quantity }} available</p>
+                <p class="price">${{ "%.2f"|format(produce.price) }} <span class="price-unit">{{ produce.price_unit }}</span></p>
+                <p class="harvest">Harvest: {{ produce.harvest_date }}</p>
+                <p class="delivery">Delivery: {{ produce.delivery_options|title }}</p>
+                {% if produce.is_available %}
+                    {% if current_user.is_authenticated and current_user.id != garden.user_id %}
+                        <a href="{{ url_for('make_reservation', produce_id=produce.id) }}" class="btn btn-primary btn-small">Reserve</a>
+                    {% elif not current_user.is_authenticated %}
+                        <a href="{{ url_for('login') }}" class="btn btn-small">Login to Reserve</a>
+                    {% endif %}
+                    {% if current_user.is_authenticated and current_user.id == garden.user_id %}
+                        <div class="owner-actions">
+                            <a href="{{ url_for('edit_produce', produce_id=produce.id) }}" class="btn btn-small">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_produce', produce_id=produce.id) }}" class="inline-form">
+                                <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Delete this produce?')">Delete</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <span class="unavailable">Sold Out</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-results">No produce listed yet.</p>
+        {% endif %}
+
+        {% if current_user.is_authenticated and current_user.id == garden.user_id %}
+        <div class="add-produce-action">
+            <a href="{{ url_for('add_produce', garden_id=garden.id) }}" class="btn btn-secondary">+ Add Produce</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="reviews-section">
+        <h2>Reviews</h2>
+        {% if garden.reviews %}
+            {% for review in garden.reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer">{{ review.reviewer.name }}</span>
+                    <span class="rating">⭐ {{ review.rating }}/5</span>
+                </div>
+                <p class="review-comment">{{ review.comment }}</p>
+                <p class="review-date">{{ review.created_at.strftime('%Y-%m-%d') }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p>No reviews yet.</p>
+        {% endif %}
+
+        {% if current_user.is_authenticated and current_user.id != garden.user_id %}
+        <div class="add-review">
+            <h3>Leave a Review</h3>
+            <form method="POST" action="{{ url_for('add_review', garden_id=garden.id) }}">
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select name="rating" required>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Comment</label>
+                    <textarea name="comment" rows="3" placeholder="Share your experience..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

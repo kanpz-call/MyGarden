@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}My Reservations - MyGarden{% endblock %}
+
+{% block content %}
+<h1>My Orders</h1>
+
+{% if reservations %}
+<div class="reservations-list">
+    {% for reservation in reservations %}
+    <div class="reservation-card">
+        <div class="reservation-header">
+            <h3>{{ reservation.produce.name }}</h3>
+            <span class="status status-{{ reservation.status }}">{{ reservation.status|title }}</span>
+        </div>
+        <div class="reservation-details">
+            <p><strong>Garden:</strong> {{ reservation.produce.garden.name }}</p>
+            <p><strong>Quantity:</strong> {{ reservation.quantity }}</p>
+            <p><strong>Total:</strong> ${{ "%.2f"|format(reservation.total_price) }}</p>
+            <p><strong>Delivery:</strong> {{ reservation.delivery_option|title }}</p>
+            {% if reservation.delivery_option == 'delivery' and reservation.delivery_address %}
+                <p><strong>Address:</strong> {{ reservation.delivery_address }}</p>
+            {% endif %}
+            <p><strong>Ordered:</strong> {{ reservation.created_at.strftime('%Y-%m-%d') }}</p>
+        </div>
+        {% if reservation.status == 'delivered' %}
+            <p class="delivered-confirm">✓ Delivered and confirmed</p>
+        {% elif reservation.status != 'cancelled' %}
+            <form method="POST" action="{{ url_for('confirm_delivery', reservation_id=reservation.id) }}">
+                <button type="submit" class="btn btn-small">Confirm Receipt</button>
+            </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="no-results">You haven't made any reservations yet.</p>
+<div class="cta-box">
+    <a href="{{ url_for('gardens') }}" class="btn btn-primary">Browse Gardens</a>
+</div>
+{% endif %}
+{% endblock %}

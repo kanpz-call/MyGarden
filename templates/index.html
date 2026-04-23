@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}MyGarden - Fresh from Local Gardens{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Fresh Produce from Local Gardens</h1>
+    <p>Connect directly with gardeners in your area. Reserve fresh produce before harvest season!</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('gardens') }}" class="btn btn-primary">Browse Gardens</a>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">Join as Gardener</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="features">
+    <div class="feature">
+        <h3>🥬 Fresh Produce</h3>
+        <p>Get freshly harvested vegetables, fruits, and herbs directly from local gardens.</p>
+    </div>
+    <div class="feature">
+        <h3>📅 Reserve Ahead</h3>
+        <p>Reserve your produce before harvest season and secure the freshest items.</p>
+    </div>
+    <div class="feature">
+        <h3>🚚 Flexible Delivery</h3>
+        <p>Choose between pickup or delivery based on your preference.</p>
+    </div>
+</section>
+
+<h2 class="section-title">Featured Gardens</h2>
+<div class="gardens-grid">
+    {% for garden in gardens %}
+    <div class="garden-card">
+        {% if garden.photo_url %}
+            <img src="{{ url_for('static', filename='uploads/' + garden.photo_url) }}" alt="{{ garden.name }}" class="garden-image">
+        {% else %}
+            <div class="garden-image placeholder">🌱</div>
+        {% endif %}
+        <div class="garden-info">
+            <h3>{{ garden.name }}</h3>
+            <p class="location">📍 {{ garden.location }}</p>
+            <p class="description">{{ garden.description[:100] }}{% if garden.description|length > 100 %}...{% endif %}</p>
+            <div class="garden-meta">
+                <span class="rating">⭐ {{ "%.1f"|format(garden.average_rating) }}</span>
+                <span class="produce-count"> {{ garden.produce|length }} items</span>
+            </div>
+            <a href="{{ url_for('garden_detail', garden_id=garden.id) }}" class="btn btn-small">View Garden</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="no-results">No gardens available yet. Be the first to list!</p>
+    {% endfor %}
+</div>
+
+{% if gardens|length > 0 %}
+<div class="view-all">
+    <a href="{{ url_for('gardens') }}" class="btn btn-outline">View All Gardens</a>
+</div>
+{% endif %}
+{% endblock %}

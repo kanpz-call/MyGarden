@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Reservations - MyGarden{% endblock %}
+
+{% block content %}
+<h1>Incoming Reservations</h1>
+
+{% if reservations %}
+<div class="reservations-list">
+    {% for reservation in reservations %}
+    <div class="reservation-card gardener-reservation">
+        <div class="reservation-header">
+            <h3>{{ reservation.produce.name }}</h3>
+            <span class="status status-{{ reservation.status }}">{{ reservation.status|title }}</span>
+        </div>
+        <div class="reservation-details">
+            <p><strong>Buyer:</strong> {{ reservation.buyer.name }}</p>
+            <p><strong>Email:</strong> {{ reservation.buyer.email }}</p>
+            <p><strong>Phone:</strong> {{ reservation.buyer.phone or 'Not provided' }}</p>
+            <p><strong>Quantity:</strong> {{ reservation.quantity }}</p>
+            <p><strong>Total:</strong> ${{ "%.2f"|format(reservation.total_price) }}</p>
+            <p><strong>Delivery:</strong> {{ reservation.delivery_option|title }}</p>
+            {% if reservation.delivery_option == 'delivery' and reservation.delivery_address %}
+                <p><strong>Address:</strong> {{ reservation.delivery_address }}</p>
+            {% endif %}
+            {% if reservation.notes %}
+                <p><strong>Notes:</strong> {{ reservation.notes }}</p>
+            {% endif %}
+            <p><strong>Ordered:</strong> {{ reservation.created_at.strftime('%Y-%m-%d') }}</p>
+        </div>
+        {% if reservation.status not in ['delivered', 'cancelled'] %}
+        <div class="status-actions">
+            <form method="POST" action="{{ url_for('update_reservation_status', reservation_id=reservation.id) }}" class="inline-form">
+                <select name="status" class="status-select">
+                    <option value="pending" {% if reservation.status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="confirmed" {% if reservation.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="preparing" {% if reservation.status == 'preparing' %}selected{% endif %}>Preparing</option>
+                    <option value="delivered" {% if reservation.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <button type="submit" class="btn btn-small">Update</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="no-results">No reservations yet. Make sure your gardens have produce listed!</p>
+<div class="cta-box">
+    <a href="{{ url_for('create_garden') }}" class="btn btn-secondary">List Your Garden</a>
+</div>
+{% endif %}
+{% endblock %}

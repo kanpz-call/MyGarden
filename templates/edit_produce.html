@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Produce - MyGarden{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Edit Produce</h1>
+    <form method="POST" class="form-vertical">
+        <div class="form-group">
+            <label for="name">Produce Name *</label>
+            <input type="text" id="name" name="name" required value="{{ produce.name }}">
+        </div>
+        <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+                <option value="vegetable" {% if produce.category == 'vegetable' %}selected{% endif %}>Vegetable</option>
+                <option value="fruit" {% if produce.category == 'fruit' %}selected{% endif %}>Fruit</option>
+                <option value="herb" {% if produce.category == 'herb' %}selected{% endif %}>Herb</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity Available *</label>
+            <input type="text" id="quantity" name="quantity" required value="{{ produce.quantity }}">
+        </div>
+        <div class="form-group-row">
+            <div class="form-group">
+                <label for="price">Price *</label>
+                <input type="number" id="price" name="price" step="0.01" required value="{{ produce.price }}">
+            </div>
+            <div class="form-group">
+                <label for="price_unit">Price Unit</label>
+                <input type="text" id="price_unit" name="price_unit" value="{{ produce.price_unit }}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="harvest_date">Estimated Harvest Date</label>
+            <input type="text" id="harvest_date" name="harvest_date" value="{{ produce.harvest_date }}">
+        </div>
+        <div class="form-group">
+            <label for="delivery_options">Delivery Options</label>
+            <select id="delivery_options" name="delivery_options">
+                <option value="both" {% if produce.delivery_options == 'both' %}selected{% endif %}>Pickup & Delivery</option>
+                <option value="pickup" {% if produce.delivery_options == 'pickup' %}selected{% endif %}>Pickup Only</option>
+                <option value="delivery" {% if produce.delivery_options == 'delivery' %}selected{% endif %}>Delivery Only</option>
+            </select>
+        </div>
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" name="is_available" {% if produce.is_available %}checked{% endif %}>
+                Available for reservation
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Produce</button>
+    </form>
+</div>
+{% endblock %}
