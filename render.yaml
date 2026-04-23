@@ -1,0 +1,20 @@
+blueprint:
+  - name: mygarden
+    env: web
+    plan: free
+    regions:
+      - singapore
+    services:
+      - name: mygarden-web
+        type: web
+        env: python
+        repo: https://github.com/kanpz-call/MyGarden
+        buildCommand: pip install -r requirements.txt
+        startCommand: gunicorn app:app
+        envVars:
+          - key: DATABASE_URL
+            generateValue: true
+          - key: SECRET_KEY
+            generateValue: true
+          - key: UPLOAD_FOLDER
+            value: /var/data/uploads
